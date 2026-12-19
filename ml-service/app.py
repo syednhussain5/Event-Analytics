@@ -3,6 +3,7 @@ from flask_cors import CORS
 from dotenv import load_dotenv
 import os
 from recommendations import RecommendationEngine
+from forecasting import create_blueprint  # EventFlow add-on: forecasting + anomalies
 
 # Load environment variables
 load_dotenv()
@@ -13,6 +14,7 @@ CORS(app)  # Enable CORS for all routes
 # Initialize recommendation engine
 DATABASE_URL = os.getenv('DATABASE_URL')
 engine = RecommendationEngine(DATABASE_URL)
+app.register_blueprint(create_blueprint(DATABASE_URL))
 
 @app.route('/health', methods=['GET'])
 def health_check():

@@ -1,0 +1,155 @@
+{
+  "mode": "rules",
+  "results": [
+    {
+      "file": "golden.dev.json",
+      "n": 26,
+      "intentAccuracy": 1,
+      "eventAccuracy": 1,
+      "perIntent": {
+        "low_registrations": {
+          "n": 3,
+          "ok": 3
+        },
+        "low_conversion": {
+          "n": 2,
+          "ok": 2
+        },
+        "promotion": {
+          "n": 2,
+          "ok": 2
+        },
+        "scheduling": {
+          "n": 2,
+          "ok": 2
+        },
+        "audience": {
+          "n": 2,
+          "ok": 2
+        },
+        "new_event": {
+          "n": 1,
+          "ok": 1
+        },
+        "crisis": {
+          "n": 3,
+          "ok": 3
+        },
+        "capacity": {
+          "n": 2,
+          "ok": 2
+        },
+        "no_show": {
+          "n": 2,
+          "ok": 2
+        },
+        "performance": {
+          "n": 2,
+          "ok": 2
+        },
+        "draft": {
+          "n": 3,
+          "ok": 3
+        },
+        "general": {
+          "n": 2,
+          "ok": 2
+        }
+      },
+      "misses": []
+    },
+    {
+      "file": "golden.test.json",
+      "n": 24,
+      "intentAccuracy": 0.7083333333333334,
+      "eventAccuracy": 1,
+      "perIntent": {
+        "low_registrations": {
+          "n": 5,
+          "ok": 4
+        },
+        "low_conversion": {
+          "n": 2,
+          "ok": 1
+        },
+        "promotion": {
+          "n": 2,
+          "ok": 1
+        },
+        "scheduling": {
+          "n": 2,
+          "ok": 1
+        },
+        "audience": {
+          "n": 1,
+          "ok": 1
+        },
+        "new_event": {
+          "n": 1,
+          "ok": 0
+        },
+        "crisis": {
+          "n": 3,
+          "ok": 3
+        },
+        "capacity": {
+          "n": 1,
+          "ok": 1
+        },
+        "no_show": {
+          "n": 1,
+          "ok": 1
+        },
+        "performance": {
+          "n": 2,
+          "ok": 1
+        },
+        "draft": {
+          "n": 3,
+          "ok": 2
+        },
+        "general": {
+          "n": 1,
+          "ok": 1
+        }
+      },
+      "misses": [
+        {
+          "message": "Why is the networking night not filling up?",
+          "expected": "low_registrations / Startup Networking Night",
+          "got": "general / Startup Networking Night"
+        },
+        {
+          "message": "we've got 120 views on the careers panel but just 6 registrations",
+          "expected": "low_conversion / Cloud Careers Panel",
+          "got": "low_registrations / Cloud Careers Panel"
+        },
+        {
+          "message": "how to market the hackathon to other colleges",
+          "expected": "promotion / Inter-College Hackathon 2027",
+          "got": "general / Inter-College Hackathon 2027"
+        },
+        {
+          "message": "is saturday or sunday better for a cultural night",
+          "expected": "scheduling / null",
+          "got": "general / Startup Networking Night"
+        },
+        {
+          "message": "I'm thinking of hosting a new tech talk, any ideas",
+          "expected": "new_event / null",
+          "got": "general / null"
+        },
+        {
+          "message": "show me how my events performed this year",
+          "expected": "performance / null",
+          "got": "general / null"
+        },
+        {
+          "message": "make an instagram post for the networking night",
+          "expected": "draft / Startup Networking Night",
+          "got": "promotion / Startup Networking Night"
+        }
+      ]
+    }
+  ]
+}

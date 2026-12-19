@@ -1,0 +1,66 @@
+# EventFlow: full stack in one command.
+#   docker compose up --build
+#   docker compose exec backend npm run seed     # optional demo data
+# App: http://localhost:8080   (demo login: demo@eventflow.dev / Demo@1234)
+#
+# For a free local LLM:  docker compose --profile local-llm up --build
+# then: docker compose exec ollama ollama pull llama3.2   and set LLM_PROVIDER=ollama
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: event_analytics
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/migrations/001_ai_assistant.sql:/docker-entrypoint-initdb.d/02_ai_assistant.sql:ro
+      - ./database/migrations/002_answer_verification.sql:/docker-entrypoint-initdb.d/03_answer_verification.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d event_analytics"]
+      interval: 5s
+      retries: 10
+
+  ml-service:
+    build: ./ml-service
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/event_analytics
+      FLASK_PORT: 5001
+    depends_on:
+      db: { condition: service_healthy }
+
+  backend:
+    build: ./backend
+    environment:
+      PORT: 5000
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/event_analytics
+      JWT_SECRET: ${JWT_SECRET:-change_me_in_production}
+      ML_SERVICE_URL: http://ml-service:5001
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    depends_on:
+      db: { condition: service_healthy }
+      ml-service: { condition: service_started }
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  ollama:
+    image: ollama/ollama
+    profiles: ["local-llm"]
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  pgdata:
+  ollama:
